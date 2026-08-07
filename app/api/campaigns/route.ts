@@ -30,7 +30,6 @@ export async function GET(request: NextRequest) {
       search: parsed.data.search,
       category: parsed.data.category,
       platform: parsed.data.platform,
-      status: parsed.data.status,
       featured: parsed.data.featured,
       page: parsed.data.page,
       limit: parsed.data.limit,
@@ -65,8 +64,12 @@ export async function POST(request: NextRequest) {
 
     const input: CampaignFormInput = {
       ...parsed.data,
+      // Only an admin may activate a campaign. Creator submissions always
+      // enter the approval queue with their requested budget preserved.
+      status: "pending",
+      is_featured: false,
       budget_remaining:
-        parsed.data.budget_remaining ?? parsed.data.budget_total,
+        parsed.data.budget_total,
       thumbnail_url: parsed.data.thumbnail_url || "",
       banner_url: parsed.data.banner_url || "",
     }

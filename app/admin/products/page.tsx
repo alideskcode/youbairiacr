@@ -5,10 +5,9 @@ export const dynamic = "force-dynamic"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Pencil, Plus, RefreshCw, Search, Trash2 } from "lucide-react"
+import { Check, Pencil, Plus, RefreshCw, Search, Trash2, X } from "lucide-react"
 import { toast } from "sonner"
 
-import { supabase } from "@/lib/supabase/client"
 import { useAdmin } from "@/hooks/use-admin"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -56,11 +55,14 @@ type Campaign = {
   platform?: string
   payout?: number
   budget?: number
+  budget_total?: number
+  budget_remaining?: number
   contact_email?: string
   website?: string
   social_links?: string[] | null
   status?: string
   seller_id?: string
+  creator_id?: string
   created_at?: string
 }
 
@@ -101,7 +103,7 @@ function campaignToForm(campaign: Campaign): CampaignForm {
     contact_email: campaign.contact_email ?? "",
     website: campaign.website ?? "",
     social_links: Array.isArray(campaign.social_links)
-      ? campaign.sozcial_links.join("\n")
+      ? campaign.social_links.join("\n")
       : "",
     status: campaign.status ?? "active",
   }
@@ -214,43 +216,32 @@ export default function AdminProductsPage() {
     setSaving(true)
     try {
       const payload = formToPayload(form)
+      const headers = await getAuthHeaders()
 
       if (editing) {
-        const { data, error } = await supabase
-          .from("campaigns")
-          .update(payload)
-          .eq("id", editing.id)
-          .select()
-          .single()
-
-        if (error) throw new Error(error.message)
-        if (!data) throw new Error("Update failed — no rows changed")
+        const response = await fetch(`/api/admin/campaigns/${editing.id}`, {
+          method: "PATCH",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data.error ?? "Update failed")
 
         setCampaigns((prev) =>
           prev.map((c) => (c.id === editing.id ? (data as Campaign) : c))
         )
-        toast.success("Product updated")
+        toast.success("Campaign updated")
       } else {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser()
-
-        const { data, error } = await supabase
-          .from("campaigns")
-          .insert([
-            {
-              ...payload,
-              seller_id: user?.id ?? null,
-            },
-          ])
-          .select()
-          .single()
-
-        if (error) throw new Error(error.message)
-        if (!data) throw new Error("Create failed")
+        const response = await fetch("/api/admin/campaigns", {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data.error ?? "Create failed")
 
         setCampaigns((prev) => [data as Campaign, ...prev])
-        toast.success("Product created")
+        toast.success("Campaign created")
       }
 
       closeDialog()
@@ -289,6 +280,31 @@ export default function AdminProductsPage() {
     } finally {
       setIsDeleting(false)
       deleteInFlight.current = false
+    }
+  }
+
+  const setApprovalStatus = async (
+    campaign: Campaign,
+    status: "active" | "rejected"
+  ) => {
+    try {
+      const headers = await getAuthHeaders()
+      const response = await fetch(`/api/admin/campaigns/${campaign.id}`, {
+        method: "PATCH",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.error ?? "Status update failed")
+
+      setCampaigns((current) =>
+        current.map((item) =>
+          item.id === campaign.id ? { ...item, ...body, status } : item
+        )
+      )
+      toast.success(status === "active" ? "Campaign approved" : "Campaign rejected")
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Status update failed")
     }
   }
 
@@ -425,6 +441,28 @@ export default function AdminProductsPage() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
+                        {campaign.status === "pending" && (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => void setApprovalStatus(campaign, "active")}
+                              aria-label="Approve campaign"
+                              title="Approve campaign"
+                            >
+                              <Check className="h-4 w-4 text-emerald-600" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => void setApprovalStatus(campaign, "rejected")}
+                              aria-label="Reject campaign"
+                              title="Reject campaign"
+                            >
+                              <X className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </>
+                        )}
                         <Button
                           variant="ghost"
                           size="icon"
@@ -505,8 +543,10 @@ export default function AdminProductsPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="active">active</SelectItem>
-                    <SelectItem value="inactive">inactive</SelectItem>
                     <SelectItem value="pending">pending</SelectItem>
+                    <SelectItem value="paused">paused</SelectItem>
+                    <SelectItem value="rejected">rejected</SelectItem>
+                    <SelectItem value="completed">completed</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

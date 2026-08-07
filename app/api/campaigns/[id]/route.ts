@@ -41,10 +41,25 @@ export async function PATCH(request: NextRequest, { params }: Params) {
       return fail(parsed.error.errors[0]?.message ?? "Invalid payload", 400)
     }
 
+    const updates = parsed.data as Partial<CampaignFormInput>
+
+    // Creators may edit their own campaigns, but every creator edit requires
+    // fresh admin approval. Admin-only publication fields cannot be supplied
+    // by a creator. A changed budget is stored as the new requested amount.
+    if (!auth.isAdmin) {
+      updates.status = "pending"
+      delete updates.is_featured
+      if (updates.budget_total !== undefined) {
+        updates.budget_remaining = updates.budget_total
+      } else {
+        delete updates.budget_remaining
+      }
+    }
+
     const campaign = await updateCampaign(
       supabase,
       id,
-      parsed.data as Partial<CampaignFormInput>
+      updates
     )
 
     return ok(campaign)

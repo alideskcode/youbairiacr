@@ -1,4 +1,10 @@
-export type CampaignStatus = "draft" | "active" | "paused" | "completed"
+export type CampaignStatus =
+  | "draft"
+  | "pending"
+  | "active"
+  | "paused"
+  | "rejected"
+  | "completed"
 export type SubmissionStatus = "pending" | "approved" | "rejected"
 export type ProfileRole = "user" | "seller" | "admin"
 export type ResourceType =

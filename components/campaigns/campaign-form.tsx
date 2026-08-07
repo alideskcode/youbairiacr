@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Switch } from "@/components/ui/switch"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Select,
@@ -205,7 +204,11 @@ export function CampaignForm({ mode, campaignId, initial }: Props) {
       const json = await res.json()
       if (!json.success) throw new Error(json.error)
 
-      toast.success(mode === "create" ? "Campaign created" : "Campaign updated")
+      toast.success(
+        mode === "create"
+          ? "Campaign submitted for admin approval"
+          : "Changes saved and submitted for admin approval"
+      )
       router.push("/product-manager/campaigns")
       router.refresh()
     } catch (e) {
@@ -534,7 +537,7 @@ export function CampaignForm({ mode, campaignId, initial }: Props) {
         ))}
       </section>
 
-      <section className="grid grid-cols-2 gap-4">
+      <section className="grid gap-4">
         <div className="grid gap-2">
           <Label>Avg review hours</Label>
           <Input
@@ -549,43 +552,17 @@ export function CampaignForm({ mode, campaignId, initial }: Props) {
             }
           />
         </div>
-        <div className="grid gap-2">
-          <Label>Status</Label>
-          <Select
-            value={form.status}
-            onValueChange={(v) =>
-              setForm((f) => ({
-                ...f,
-                status: v as CampaignFormInput["status"],
-              }))
-            }
-          >
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="draft">Draft</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="paused">Paused</SelectItem>
-              <SelectItem value="completed">Completed</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
       </section>
 
-      <div className="flex items-center gap-3">
-        <Switch
-          checked={form.is_featured}
-          onCheckedChange={(c) =>
-            setForm((f) => ({ ...f, is_featured: c }))
-          }
-        />
-        <Label>Featured campaign</Label>
+      <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        {mode === "create"
+          ? "After submission, an admin must approve the campaign before it becomes public."
+          : "Saving changes sends this campaign back for admin approval."}
       </div>
 
       <div className="flex gap-3 pt-4">
         <Button onClick={handleSave} disabled={saving}>
-          {saving ? "Saving..." : mode === "create" ? "Create campaign" : "Save changes"}
+          {saving ? "Saving..." : mode === "create" ? "Submit for approval" : "Save and resubmit"}
         </Button>
         <Button
           type="button"

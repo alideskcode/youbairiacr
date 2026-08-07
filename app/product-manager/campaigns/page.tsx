@@ -97,7 +97,7 @@ export default function CampaignsListPage() {
         <div>
           <h1 className="text-2xl font-bold">Campaigns</h1>
           <p className="text-sm text-muted-foreground">
-            Campaigns with status &quot;active&quot; appear on the homepage.
+            You can edit or delete your campaigns. An admin must approve them before they appear publicly.
           </p>
         </div>
         <div className="flex gap-2">

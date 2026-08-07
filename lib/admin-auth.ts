@@ -1,8 +1,6 @@
 export function getAdminEmails(): string[] {
   const raw =
-    process.env.ADMIN_EMAILS ??
-    process.env.NEXT_PUBLIC_ADMIN_EMAILS ??
-    "admin@example.com"
+    process.env.ADMIN_EMAILS ?? ""
 
   return raw
     .split(",")

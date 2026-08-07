@@ -17,8 +17,10 @@ export const resourceTypeSchema = z.enum([
 
 export const campaignStatusSchema = z.enum([
   "draft",
+  "pending",
   "active",
   "paused",
+  "rejected",
   "completed",
 ])
 
