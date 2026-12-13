@@ -10,6 +10,8 @@ import { CampaignDiscoveryClient } from "@/components/campaigns/campaign-discove
 export const dynamic = "force-dynamic"
 export const revalidate = 60
 
+export const metadata = { title: "Discover Campaigns" }
+
 export default async function CampaignDiscoveryPage() {
   const supabase = await createServerSupabaseClient()
   const auth = await getAuthContext()

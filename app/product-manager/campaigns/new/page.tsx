@@ -1,5 +1,7 @@
 import { CampaignForm } from "@/components/campaigns/campaign-form"
 
+export const metadata = { title: "New Campaign · Dashboard" }
+
 export default function NewCampaignPage() {
   return (
     <div className="space-y-6">

@@ -1,3 +1,5 @@
+export const metadata = { title: "About Youbairia" }
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-[#A2C2E0] text-gray-900 px-2">

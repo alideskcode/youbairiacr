@@ -5,6 +5,8 @@ import { CampaignForm } from "@/components/campaigns/campaign-form"
 
 type Props = { params: Promise<{ id: string }> }
 
+export const metadata = { title: "Edit Campaign · Dashboard" }
+
 export default async function EditCampaignPage({ params }: Props) {
   const { id } = await params
   const supabase = await createServerSupabaseClient()

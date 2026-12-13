@@ -1,6 +1,9 @@
+export const metadata = { title: "Dashboard" }
+
 "use client"
 
 import { useEffect, useState } from "react"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { LayoutDashboard, Megaphone, FileVideo } from "lucide-react"
@@ -21,7 +24,7 @@ export default function ProductManagerLayout({
   const router = useRouter()
   const pathname = usePathname()
   const [ready, setReady] = useState(false)
-  const [allowed, setAllowed] = useState(false)
+  const [seller, setSeller] = useState<{ name: string; photo: string } | null>(null)
 
   useEffect(() => {
     const check = async () => {
@@ -36,7 +39,7 @@ export default function ProductManagerLayout({
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role")
+        .select("role, full_name, avatar_url")
         .eq("id", user.id)
         .maybeSingle()
 
@@ -56,7 +59,14 @@ export default function ProductManagerLayout({
         return
       }
 
-      setAllowed(true)
+      const metadata = user.user_metadata
+      const name = [
+        profile?.full_name,
+        metadata.full_name, metadata.name, metadata.username,
+        user.email?.split("@")[0],
+      ].find((value) => typeof value === "string" && value.trim())?.trim()
+      const photo = profile?.avatar_url || metadata.avatar_url || metadata.picture
+      setSeller({ name: name || "My profile", photo: typeof photo === "string" ? photo : "" })
       setReady(true)
     }
 
@@ -71,10 +81,25 @@ export default function ProductManagerLayout({
     )
   }
 
-  if (!allowed) return null
+  if (!seller) return null
+  const initials = seller.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()
 
   return (
     <div className="container py-8 w-full">
+      <Link
+        href="/profile"
+        aria-label={`View profile for ${seller.name}`}
+        className="flex min-w-0 items-center gap-3 mb-4 w-fit max-w-full rounded-lg p-2 hover:bg-muted"
+      >
+        <Avatar className="size-10 shrink-0">
+          <AvatarImage src={seller.photo || undefined} alt="" className="object-cover" />
+          <AvatarFallback>{initials}</AvatarFallback>
+        </Avatar>
+        <span className="min-w-0 sm:block">
+          <span className="block truncate text-sm font-semibold">{seller.name}</span>
+          <span className="block text-xs text-muted-foreground">View profile</span>
+        </span>
+      </Link>
       <nav className="flex flex-wrap gap-2 mb-8 border-b pb-4">
         {nav.map((item) => {
           const Icon = item.icon

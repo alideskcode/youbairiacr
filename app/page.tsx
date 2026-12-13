@@ -7,6 +7,8 @@ import {
 } from "@/lib/services/campaign.service"
 import { CampaignDiscoveryClient } from "@/components/campaigns/campaign-discovery-client"
 
+export const metadata = { title: "Home" }
+
 export const dynamic = "force-dynamic"
 export const revalidate = 60
 

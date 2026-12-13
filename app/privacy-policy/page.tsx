@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { Shield, Eye, Lock, Users, Database, Bell } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - YOUBAIRIA',
+  title: 'Privacy Policy',
   description: 'Learn how we protect your privacy and handle your personal information.',
 }
 

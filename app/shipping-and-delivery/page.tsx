@@ -3,7 +3,7 @@ import { Truck, Download, Clock, Globe, Shield, Zap, CheckCircle, Info } from 'l
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
-  title: 'Shipping and Delivery - YOUBAIRIA',
+  title: 'Shipping and Delivery',
   description: 'Learn about our digital product delivery methods and timeframes.',
 }
 

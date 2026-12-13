@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { FileText, Scale, AlertTriangle, CheckCircle, XCircle, Info } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions - YOUBAIRIA',
+  title: 'Terms and Conditions',
   description: 'Read our terms and conditions for using our digital marketplace platform.',
 }
 

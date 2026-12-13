@@ -3,7 +3,7 @@ import { RotateCcw, Clock, AlertCircle, CheckCircle, XCircle, Info } from 'lucid
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
-  title: 'Cancellation and Refund Policy - YOUBAIRIA',
+  title: 'Cancellation and Refund Policy',
   description: 'Learn about our cancellation and refund policies for digital products.',
 }
 

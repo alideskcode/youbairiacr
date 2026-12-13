@@ -1,3 +1,5 @@
+export const metadata = { title: "AI Creator" }
+
 export default function PromptstoreLayout({
   children,
 }: {

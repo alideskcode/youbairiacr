@@ -7,8 +7,8 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
-  title: 'help and support - YOUBAIRIA',
-  description: 'Get in touch with our team for help and support, questions, or feedback.',
+  title: 'Help and Support',
+  description: 'Get in touch with our team for Help and Support, questions, or feedback.',
 }
 
 export default function ContactUsPage() {

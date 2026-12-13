@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Content Rewards Platform | Get Paid for Views | Youbairia",
+  title: "Content Rewards Platform | Get Paid for Views",
   description:
     "Join content reward campaigns, create videos, earn based on views, and connect with brands through Youbairia's Pay Per Million platform.",
 };

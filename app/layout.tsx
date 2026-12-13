@@ -10,7 +10,7 @@ import { CartNotification } from './components/cart-notification'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Digital Marketplace',
+  title: { default: 'Youbairia', template: '%s | Youbairia' },
   description: 'Your one-stop shop for digital products',
 }
 
