@@ -156,6 +156,9 @@ export default function AddProductPage() {
   if (!uid) return <p className="p-12 text-center">Preparing launch…</p>
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
+      <Link className="mb-4 block text-sm underline" href="/sell/marketplace">
+        Create a marketplace listing for a course, community, download or bundle
+      </Link>
       <header className="relative overflow-hidden rounded-t-3xl bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-700 p-7 text-white">
         <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest">
           Youbairia · Launch lab <span>Level {step + 1} / 5</span>
