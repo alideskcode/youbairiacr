@@ -42,7 +42,7 @@ export const createProductSchema = z.object({
   tags: z.array(z.string()).optional().default([]),
   thumbnail_url: z.string().max(2000).optional().default(""),
   thumbnail_prompt: z.string().max(2000).optional().default(""),
-  status: z.enum(["draft", "active", "archived"]).optional().default("draft"),
+  status: z.enum(["draft", "active", "archived", "coming_soon"]).optional().default("draft"),
 })
 
 export const aiCreateRequestSchema = z.object({

@@ -44,7 +44,7 @@ export function PromptstoreCreator() {
   return (
     <div className="flex h-[calc(100dvh-10rem)] min-h-[600px] flex-col bg-background">
       {/* Header */}
-      <header className="flex shrink-0 items-center justify-between border-b border-border px-4 py-3 md:px-6">
+      <header className="flex flex-wrap gap-2 shrink-0 items-center justify-between border-b border-border px-4 py-3 md:px-6">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
             <Sparkles className="h-5 w-5 text-primary" />
@@ -58,6 +58,9 @@ export function PromptstoreCreator() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Button asChild size="sm" variant="outline">
+            <Link href="/sell/product">Launch a product</Link>
+          </Button>
           {isAuthenticated ? (
             <Badge variant="secondary" className="hidden sm:inline-flex text-xs">
               {userEmail}

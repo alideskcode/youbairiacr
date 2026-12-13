@@ -9,10 +9,11 @@ export default function ProductManagerOverviewPage() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Product Manager</h1>
         <p className="text-muted-foreground mt-1">
-          Manage content reward campaigns and review creator submissions.
+          Launch a product, manage campaigns and review submissions.
         </p>
       </div>
 
+      <Button asChild><Link href="/sell/product">Launch a product or view interest</Link></Button>
       <div className="grid gap-4 sm:grid-cols-2">
         <Card>
           <CardHeader>

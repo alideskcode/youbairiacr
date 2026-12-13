@@ -8,6 +8,7 @@
       "maxDuration": 30
     }
   },
+  "crons": [{ "path": "/api/cron/store-alerts", "schedule": "*/10 * * * *" }],
   "env": {
     "NODE_ENV": "production"
   }

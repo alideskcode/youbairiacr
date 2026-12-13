@@ -12,7 +12,7 @@ export type DigitalProduct = {
   tags: string[]
   thumbnail_url: string
   thumbnail_prompt: string
-  status: "draft" | "active" | "archived"
+  status: "draft" | "active" | "archived" | "coming_soon"
   created_at: string
   updated_at: string
 }
@@ -28,7 +28,7 @@ export async function createProduct(
     tags?: string[]
     thumbnail_url?: string
     thumbnail_prompt?: string
-    status?: "draft" | "active" | "archived"
+    status?: "draft" | "active" | "archived" | "coming_soon"
   }
 ): Promise<DigitalProduct> {
   const parsed = createProductSchema.safeParse(input)

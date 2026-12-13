@@ -11,7 +11,7 @@ import { Plus, Store, Package } from "lucide-react"
 
 export default function SellPage() {
   const router = useRouter()
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState<import("@supabase/supabase-js").Session | null>(null);
 
   useEffect(() => {
     checkAuth();
@@ -91,7 +91,7 @@ export default function SellPage() {
                   <Package className="h-6 w-6 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
-                  <CardTitle>Sell Individual Product</CardTitle>
+                  <CardTitle>Launch a Product</CardTitle>
                   <CardDescription>
                     List a single product without creating a shop
                   </CardDescription>
@@ -100,10 +100,10 @@ export default function SellPage() {
             </CardHeader>
             <CardContent>
               <ul className="text-sm text-muted-foreground space-y-2">
-                <li>• Quick product listing</li>
+                <li>• Build a listing in five steps</li>
                 <li>• No shop setup required</li>
-                <li>• Instant approval process</li>
-                <li>• Perfect for one-time sales</li>
+                <li>• Test an idea with Coming Soon</li>
+                <li>• Track use and purchase intent</li>
               </ul>
             </CardContent>
           </Card>
